@@ -1,0 +1,18 @@
+# CHAMPIONS — Netlify build.
+# Netlify detects Next.js and wires the OpenNext adapter automatically; no
+# plugin needs installing. The only thing it cannot guess is the monorepo
+# layout, which is what this file supplies.
+
+[build]
+  command = "pnpm --filter @champions/web build"
+  publish = "apps/web/.next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PNPM_VERSION = "9"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[headers]]
+  for = "/crests/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

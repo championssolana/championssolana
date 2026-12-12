@@ -1,0 +1,17 @@
+{
+  "name": "champions",
+  "private": true,
+  "version": "0.2.0",
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "dev": "pnpm --filter @champions/web dev",
+    "build": "pnpm --filter @champions/web build",
+    "typecheck": "tsc -b packages/core packages/config",
+    "validate": "tsx packages/config/src/validate.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "tsx": "^4.19.2",
+    "@types/node": "^22.9.0"
+  }
+}
